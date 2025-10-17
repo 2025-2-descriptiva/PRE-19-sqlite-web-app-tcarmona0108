@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Electric Car Company Inventory Request" />
+  <title>Inventory App</title>
+  <!-- Nice, legible font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg-top:#0ea5e9;        /* sky-500 */
+      --bg-bottom:#22d3ee;     /* cyan-400 */
+      --ink:#0f172a;           /* slate-900 */
+      --muted:#6b7280;         /* gray-500 */
+      --card:#ffffff;
+      --border:#e5e7eb;        /* gray-200 */
+      --accent:#0ea5e9;        /* sky-500 */
+      --accent-2:#14b8a6;      /* teal-500 */
+      --danger:#ef4444;        /* red-500 */
+    }
+    *{ box-sizing: border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    }
+    .wrap{ min-height:100%; display:flex; align-items:center; justify-content:center; padding:48px 16px; }
+    .card{
+      width:100%; max-width: 920px; background: var(--card); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 40px rgba(2, 6, 23, 0.2);
+    }
+    .header{ display:flex; align-items:center; gap:14px; padding: 22px 26px; background:#0f172a; color:#fff; }
+    .header h1{ margin:0; font-size: 1.25rem; letter-spacing:.2px; }
+    .header small{ color:#94a3b8; }
+    .header svg{ flex:0 0 auto; width:28px; height:28px; opacity:.95; }
+
+    .content{ padding: 26px; display:grid; grid-template-columns: 1.1fr .9fr; gap: 26px; }
+    @media (max-width: 880px){ .content{ grid-template-columns: 1fr; } }
+
+    .section-title{ font-size: 1rem; font-weight:700; margin: 0 0 12px 0; }
+
+    form .form-group{ margin-bottom: 16px; }
+    label{ display:block; font-weight:600; margin: 0 0 6px 2px; }
+    .hint{ font-size:.85rem; color: var(--muted); margin-top:6px; }
+
+    input[type="text"], input[type="number"]{
+      width:100%; padding: 12px 14px; border:1px solid var(--border); border-radius: 12px; outline: none;
+      font-size: 0.95rem; transition: border-color .2s, box-shadow .2s, transform .02s;
+      background:#fff;
+    }
+    input[type="text"]:focus, input[type="number"]:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, .15);
+    }
+
+    .actions{ margin-top: 8px; display:flex; gap:10px; }
+    button[type="submit"]{
+      appearance:none; border:0; cursor:pointer; padding: 12px 16px; border-radius: 12px; color:#fff; font-weight:700;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 100%;
+    }
+    button[type="submit"]:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    .alert{ display:flex; gap:10px; align-items:flex-start; padding: 12px 14px; border-radius: 12px; border:1px solid #fecaca; background:#fee2e2; color:#991b1b; font-weight:600; margin-bottom: 14px; }
+    .alert svg{ width:20px; height:20px; flex:0 0 auto; }
+
+    .inventory-box{ background:#f8fafc; border:1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+    .inventory-box pre{ margin: 8px 0 0 0; max-height: 280px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: .9rem; }
+
+    .footer{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding: 16px 26px; border-top: 1px dashed var(--border); color: var(--muted); font-size:.9rem; }
+    .badge{ font-size:.75rem; padding: 4px 8px; background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header" role="banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 11h14a3 3 0 0 1 3 3v3h-2a2 2 0 0 1-2-2v-1H6v1a2 2 0 0 1-2 2H2v-3a3 3 0 0 1 3-3Z"/>
+          <path d="M7 11V9a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5v2"/>
+          <path d="M7 19.5A1.5 1.5 0 1 0 7 16.5 1.5 1.5 0 1 0 7 19.5Z"/>
+          <path d="M17 19.5A1.5 1.5 0 1 0 17 16.5 1.5 1.5 0 1 0 17 19.5Z"/>
+          <path d="m12 4.5-1.5 3H12l-1 2" />
+        </svg>
+        <div>
+          <h1>Electric Car Company • Part Request</h1>
+          <small>Manage requests & live inventory</small>
+        </div>
+      </div>
+
+      <div class="content">
+        <section aria-labelledby="request-title">
+          <h2 id="request-title" class="section-title">Request a Part</h2>
+
+          {% if message|length >= 1 %}
+          <div class="alert" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 9v4"/>
+              <path d="M12 17h.01"/>
+              <path d="m10.29 3.86-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.71-3.14l-8-14a2 2 0 0 0-3.42 0Z"/>
+            </svg>
+            <div>{{ message }}</div>
+          </div>
+          {% endif %}
+
+          <form action="/requestparts" method="POST">
+            <div class="form-group">
+              <label for="part_requested">Part Number</label>
+              <input id="part_requested" name="part_requested" type="text" placeholder="e.g., BAT-42A" autocomplete="off" required />
+              <div class="hint">Enter the exact SKU or part code.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="amount_requested">Quantity</label>
+              <input id="amount_requested" name="amount_requested" type="number" min="1" step="1" placeholder="e.g., 5" required />
+              <div class="hint">Whole numbers only.</div>
+            </div>
+
+            <div class="actions">
+              <button type="submit">Request Part</button>
+            </div>
+          </form>
+        </section>
+
+        <aside aria-labelledby="inventory-title">
+          <h2 id="inventory-title" class="section-title">Current Inventory</h2>
+          <div class="inventory-box">
+            {% if partlist|length >= 1 %}
+              <pre>{{ partlist|join('\n') }}</pre>
+            {% else %}
+              <p class="hint">No entries found.</p>
+            {% endif %}
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <span>&copy; 2025 Electric Car Company</span>
+        <span class="badge">Inventory App</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Focus the first input for faster data entry
+    const partInput = document.getElementById('part_requested');
+    if (partInput) partInput.focus();
+  </script>
+</body>
+</html>
